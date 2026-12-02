@@ -27,7 +27,13 @@ import base64
 import math
 import os
 import struct
+import sys
 import zlib
+
+# The grader runs `python3 -P -s /bot/main.py` from cwd /: -P keeps the
+# script's directory off sys.path, so `import font_data` would fail with
+# ModuleNotFoundError unless the repo dir is added first.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from font_data import FONT, FONT_BASELINE, FONT_CELL_H, CLEF
 
